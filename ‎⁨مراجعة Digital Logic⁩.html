@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة Digital Logic</title>
+<meta name="claude:search" content="صفحة مراجعة داكنة لمادة Digital System Design I: نظرة عامة وملخص اللكجرات 1–7 وكويز 10 أسئلة مع نتيجة وشرح فوري. Latches, flip-flops, registers, counters.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1830;--card:#17233f;--line:#2b3b63;--ink:#e8edf8;--dim:#a3b0cc;--sig:#62d6e8;--ok:#7bd88f;--no:#ff8f8f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px 48px}
+h1{margin:0;font-size:1.8rem;line-height:1.4}h2{font-size:1.2rem;color:var(--sig);margin:36px 0 12px}
+p{margin:8px 0}.dim{color:var(--dim)}
+.wave{display:block;width:100%;height:36px;margin-top:12px}
+nav{display:flex;gap:8px;margin-top:16px}
+nav a{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;padding:6px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}li{margin:4px 0}
+bdi,.en{direction:ltr;unicode-bidi:isolate}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;border-bottom:2px solid var(--sig);font-weight:700;z-index:2}
+.q{background:var(--card);border-radius:12px;padding:14px;margin:14px 0}
+.q h3{margin:0 0 8px;font-size:1rem;text-align:left}
+button{display:block;width:100%;margin:6px 0;padding:10px 12px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer;text-align:left;direction:ltr}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--sig)}
+button:disabled{cursor:default}
+button.ok{border-color:var(--ok);background:#1d3d34}button.no{border-color:var(--no);background:#43263a}
+#again{direction:rtl;text-align:center;border-color:var(--sig)}
+</style>
+</head>
+<body>
+<main>
+<h1>Digital System Design I</h1>
+<p class="dim">مراجعة اللكجرات 1–7، د. رشا ثابت، المرحلة الثانية</p>
+<svg class="wave" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H25V6H75V30H125V6H175V30H225V6H275V30H325V6H375V30H400" fill="none" stroke="#62d6e8" stroke-width="2"/></svg>
+<nav><a href="#over">Overview</a><a href="#sum">الملخص</a><a href="#quiz">الكويز</a></nav>
+
+<h2 id="over">Overview</h2>
+<p>المادة عن الدوائر التتابعية <bdi>(Sequential Circuits)</bdi>: دوائر بيها ذاكرة، فالإخراج يعتمد على الإدخال وعلى الحالة الحالية.</p>
+<p>تسلسلها: عناصر الخزن (Latch ثم Flip-Flop)، بعدين تحليل الدوائر وتصميمها، وآخرها تطبيقاتها: Registers و Counters.</p>
+
+<h2 id="sum">ملخص اللكجرات</h2>
+<details open><summary>1. المقدمة والـ Latches</summary><ul>
+<li>Synchronous تتغير بلحظات يحددها الـ clock، و Asynchronous تعتمد على ترتيب تغير الإدخالات وممكن تصير unstable.</li>
+<li>SR بـ NOR: <bdi>S=R=1</bdi> ممنوعة. بـ NAND: الإدخالات active-low والممنوعة <bdi>S=R=0</bdi>.</li>
+<li>D latch: من <bdi>En=1</bdi> يكون <bdi>Q=D</bdi>، ومن <bdi>En=0</bdi> يحفظ القيمة.</li></ul></details>
+<details><summary>2. Flip-Flops</summary><ul>
+<li>Latch حساس للمستوى، و Flip-Flop حساس للحافة.</li>
+<li>D: <bdi>Q(t+1)=D</bdi></li>
+<li>JK: 00 ثبات، 01 reset، 10 set، 11 toggle.</li>
+<li>T: <bdi>D = T ⊕ Q</bdi></li>
+<li>تنبيه: بالـ positive-edge يتغير Q عند الحافة الصاعدة. شرح دائرة الثلاث latches باللكجر يگول يتغير من يرجع الـ clock إلى 0، وهذا يناقض التعريف. اسأل الدكتورة عنه.</li></ul></details>
+<details><summary>3. تحليل الدوائر</summary><ul>
+<li>الخطوات: معادلات الإدخال، ثم State table، ثم State diagram.</li>
+<li>الجدول بيه <bdi>2^(m+n)</bdi> صف (m فليب فلوب، n إدخال).</li>
+<li>Moore: الإخراج من الحالة فقط. Mealy: من الحالة والإدخال.</li></ul></details>
+<details><summary>4. State Reduction</summary><ul>
+<li>حالتين متكافئتين إذا نفس الإخراج ونفس الحالة التالية (أو مكافئة) لكل إدخال.</li>
+<li>عدد البتات n لازم يحقق <bdi>2ⁿ ≥ m</bdi> (m عدد الحالات).</li></ul></details>
+<details><summary>5. خطوات التصميم</summary><ul>
+<li>State diagram، table، reduction، assignment، اختيار الفليب فلوب، excitation table، K-map، الرسم.</li>
+<li>JK excitation: <bdi>0→0: 0X ، 0→1: 1X ، 1→0: X1 ، 1→1: X0</bdi></li>
+<li>T: <bdi>T = Q(t) ⊕ Q(t+1)</bdi></li></ul></details>
+<details><summary>6. Registers</summary><ul>
+<li>n فليب فلوب تخزن n بت بـ clock مشترك.</li>
+<li>Universal shift register، <bdi>s1s0</bdi>: 00 ثبات، 01 shift right، 10 shift left، 11 parallel load.</li></ul></details>
+<details><summary>7. Counters</summary><ul>
+<li>Ripple: خرج كل مرحلة يشغل clock اللي بعدها. Synchronous: clock واحد للكل.</li>
+<li>BCD يعد من 0 إلى 9. و Ring counter بيه بت واحد يدور.</li></ul></details>
+
+<h2 id="quiz">الكويز</h2>
+<div id="bar" aria-live="polite"></div>
+<div id="list"></div>
+<button id="again">إعادة الكويز</button>
+</main>
+<script>
+// [question, options, correct index, explanation]
+const Q=[
+["In a NOR SR latch, which input is forbidden?",["S=0, R=0","S=1, R=1","S=1, R=0"],1,"بـ S=R=1 يصير Q و Q' اثنينهم 0، وهذا يناقض إنهم عكس بعض."],
+["A D latch with En=0 will:",["Follow D","Hold its value","Reset to 0"],1,"الـ latch مسدود، فتغير D ما يأثر."],
+["Flip-flops are:",["Edge-sensitive","Level-sensitive","Combinational"],0,"تستجيب عند انتقال الـ clock، مو طول ما هو 1."],
+["JK with J=K=1 at the clock edge:",["Sets","Holds","Toggles"],2,"الحالة 11 تعكس Q."],
+["To build a T flip-flop from a D flip-flop, D equals:",["T AND Q","T XOR Q","T OR Q"],1,"من T=0 يبقى D=Q، ومن T=1 يصير D=Q'."],
+["In a Moore machine, the output depends on:",["Present state only","Input only","State and input"],0,"الاعتماد على الحالة والإدخال سوه هو Mealy."],
+["Minimum flip-flops needed for 5 states:",["2","3","5"],1,"2² = 4 ما تكفي، و 2³ = 8 تكفي."],
+["JK excitation for Q: 1 → 0 is:",["J=1, K=X","J=X, K=0","J=X, K=1"],2,"نحتاج reset أو toggle، فـ K=1 و J ما يهم."],
+["A 4-bit register holds 0110. Shift right once with serial input 1:",["1011","1101","0011"],0,"الـ 1 يدخل من اليسار والبت اليمين يطلع: 1011."],
+["In a ripple counter, the flip-flops:",["Share one clock","Are triggered by the previous stage","Have no clock input"],1,"أول مرحلة تاخذ نبضة العد، والباقي يتشغل من خرج اللي قبله."]];
+const list=document.getElementById('list'),bar=document.getElementById('bar');
+function start(){
+ let score=0,done=0;list.textContent='';
+ const show=()=>bar.textContent=`النتيجة: ${score} من ${Q.length}، جاوبت ${done}`;
+ Q.forEach(([q,opts,a,why],i)=>{
+  const box=document.createElement('div');box.className='q';
+  const h=document.createElement('h3');h.dir='ltr';h.textContent=`${i+1}. ${q}`;box.append(h);
+  const note=document.createElement('p');note.setAttribute('aria-live','polite');
+  const btns=opts.map((o,j)=>{
+   const b=document.createElement('button');b.textContent=o;
+   b.onclick=()=>{
+    btns.forEach(x=>x.disabled=true);done++;
+    btns[a].classList.add('ok');btns[a].textContent='✓ '+opts[a];
+    if(j===a)score++;else{b.classList.add('no');b.textContent='✗ '+o}
+    note.textContent=(j===a?'صح. ':'غلط. ')+why;show();
+   };
+   box.append(b);return b;
+  });
+  box.append(note);list.append(box);
+ });
+ show();
+}
+document.getElementById('again').onclick=()=>{start();document.getElementById('quiz').scrollIntoView()};
+start();
+</script>
+</body>
+</html>
